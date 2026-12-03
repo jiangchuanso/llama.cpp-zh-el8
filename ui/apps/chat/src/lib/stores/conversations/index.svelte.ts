@@ -6,7 +6,6 @@
  * overrides, reasoning effort, cwd) live in ConversationPreferences,
  * composed as {@link ConversationsStore.preferences}.
  */
-
 import { NEW_CHAT_TAB_ID, ROUTES } from '#lib/constants/index.ts';
 	import { t } from '#lib/i18n/index.ts';
 import { MessageRole } from '#lib/enums/index.ts';
@@ -28,9 +27,10 @@ import {
 	findLeafNode,
 	generateConversationTitle
 } from '#lib/utils/index.ts';
+import { goto } from '#lib/utils/navigation.ts';
 import { withSearchChatsDisabled } from '#lib/utils/search-chats.ts';
 import { browser } from '$app/env';
-import { goto } from '$app/navigation';
+import { resolve } from '$app/paths';
 import { SvelteSet } from 'svelte/reactivity';
 import { toast } from 'svelte-sonner';
 
@@ -343,7 +343,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
 
 			toast.success(t('All conversations deleted'));
 
-			await goto(ROUTES.START);
+			await goto(resolve(ROUTES.START));
 		} catch (error) {
 			console.error('Failed to delete all conversations:', error);
 			toast.error(t('Failed to delete conversations'));
@@ -669,7 +669,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
 
 		this.clearActiveConversation();
 		this.preferences.pendingGroupId = null;
-		await goto(ROUTES.START);
+		await goto(resolve(ROUTES.START));
 	}
 
 	/**
