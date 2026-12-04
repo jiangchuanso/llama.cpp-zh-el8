@@ -18,7 +18,7 @@
 		SquareArrowDown,
 		XCircle
 	} from '@lucide/svelte';
-	import { ShellPromptLine } from '#lib/components/app/index.ts';
+	import { ChatAttachmentsGalleryImage, ShellPromptLine } from '#lib/components/app/index.ts';
 	import {
 		BACKGROUND_TASK_DETACH_LABEL,
 		BACKGROUND_TASK_DETACH_TITLE,
@@ -314,13 +314,11 @@
 							{line.text}
 						</div>
 
-					{#if line.media?.type === AttachmentType.IMAGE}
-						<img
-							alt={line.media.name}
-							class="mt-2 mb-2 h-auto max-w-full rounded-lg"
-							loading="lazy"
-							src={line.media.base64Url}
-						/>
+						{#if line.media?.type === AttachmentType.IMAGE}
+							<ChatAttachmentsGalleryImage
+								image={line.media}
+								imageClass="mt-2 mb-2 h-auto max-w-full rounded-lg"
+							/>
 						{/if}
 					{/each}
 
