@@ -25,6 +25,10 @@
 		onRawOutputToggle?: (enabled: boolean) => void;
 	}
 
+	// Under a message the actions are furniture: a size down from a button, quiet until the pointer
+	// arrives, and a little further apart now that they carry no fill to separate them.
+	const ACTION_ICON_PROPS = { class: 'size-5 text-muted-foreground hover:text-foreground' };
+
 	let {
 		actionsPosition,
 		justify,
@@ -78,22 +82,33 @@
 		{/if}
 
 		<div
-			class="pointer-events-auto inset-0 flex items-center gap-1 opacity-100 transition-all duration-150"
+			class="pointer-events-auto inset-0 flex items-center gap-1.5 opacity-100 transition-all duration-150"
 		>
-			<ActionIcon icon={Copy} onclick={messageActions.copy} tooltip={t('Copy')} />
+			<ActionIcon {...ACTION_ICON_PROPS} icon={Copy} onclick={messageActions.copy} tooltip={t('Copy')} />
 
-			<ActionIcon icon={Edit} onclick={editCtx.startEdit} tooltip={t('Edit')} />
+			<ActionIcon {...ACTION_ICON_PROPS} icon={Edit} onclick={editCtx.startEdit} tooltip={t('Edit')} />
 
 			{#if onRegenerate}
-				<ActionIcon icon={RefreshCw} onclick={() => onRegenerate()} tooltip={t('Regenerate')} />
+				<ActionIcon
+					{...ACTION_ICON_PROPS}
+					icon={RefreshCw}
+					onclick={() => onRegenerate()}
+					tooltip={t('Regenerate')}
+				/>
 			{/if}
 
 			{#if onContinue}
-				<ActionIcon icon={ArrowRight} onclick={onContinue} tooltip={t('Continue')} />
+				<ActionIcon
+					{...ACTION_ICON_PROPS}
+					icon={ArrowRight}
+					onclick={onContinue}
+					tooltip={t('Continue')}
+				/>
 			{/if}
 
 			{#if messageActions.forkConversation}
 				<ActionIcon
+					{...ACTION_ICON_PROPS}
 					icon={GitBranch}
 					onclick={() => messageActions.setShowForkDialog(true)}
 					tooltip={t('Fork conversation')}
@@ -102,13 +117,19 @@
 
 			{#if messageActions.share}
 				<ActionIcon
+					{...ACTION_ICON_PROPS}
 					icon={SHARE_ACTION.icon}
 					onclick={messageActions.share}
 					tooltip={t(SHARE_ACTION.label)}
 				/>
 			{/if}
 
-			<ActionIcon icon={Trash2} onclick={messageActions.requestDelete} tooltip={t('Delete')} />
+			<ActionIcon
+				{...ACTION_ICON_PROPS}
+				icon={Trash2}
+				onclick={messageActions.requestDelete}
+				tooltip={t('Delete')}
+			/>
 		</div>
 	</div>
 

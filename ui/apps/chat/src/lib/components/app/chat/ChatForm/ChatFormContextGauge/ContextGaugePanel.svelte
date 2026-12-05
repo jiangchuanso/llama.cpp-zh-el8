@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { colorLevelBgClass, colorLevelTextClass } from './context-gauge';
+	import { colorLevelBgClass, colorLevelValueTextClass } from './context-gauge';
 	import ContextGaugeDetails from './ContextGaugeDetails.svelte';
 	import ContextGaugeLoadModel from './ContextGaugeLoadModel.svelte';
 	import { gaugePopupClose } from './gauge-popup.svelte';
@@ -7,15 +7,17 @@
 	import { Button } from '@ggml-org/llama-ui/ui/button';
 	import { FoldVertical, Loader2 } from '@lucide/svelte';
 	import { useContextGauge } from '#lib/hooks/use-context-gauge.svelte.ts';
-	import { agenticStore, chatStore, conversationsStore } from '#lib/stores/index.ts';
+	import { agenticStore, chatStore, conversationsStore, deviceStore } from '#lib/stores/index.ts';
 	import { formatParameters } from '#lib/utils/formatters.ts';
 
 	interface Props {
 		/** The drawer brings its own title, so the panel drops the inline one there. */
 		inDrawer?: boolean;
+		/** The basics alone: how much is used of how much, its bar, and the average speeds. */
+		basic?: boolean;
 	}
 
-	let { inDrawer = false }: Props = $props();
+	let { basic = false, inDrawer = false }: Props = $props();
 
 	const gauge = useContextGauge();
 
@@ -32,6 +34,8 @@
 			(gauge.activeModelId !== null || gauge.isActiveModelLoaded)
 	);
 
+	// a phone's drawer: a button a thumb finds
+	const isTouchSized = $derived(inDrawer || deviceStore.isMobile);
 	const showCompactButton = $derived(chatStore.canCompact(conversationsStore.activeMessages));
 
 	const activeConvId = $derived(conversationsStore.activeConversation?.id ?? null);
@@ -62,10 +66,10 @@
 {#snippet compactAction()}
 	{#if showCompactButton}
 		<Button
-			class="my-1 mt-3 w-full gap-1.5"
+			class="w-full gap-1.5"
 			disabled={isCompactDisabled}
 			onclick={handleCompact}
-			size="sm"
+			size={isTouchSized ? 'lg' : 'sm'}
 			variant="secondary"
 		>
 			{#if isCompacting}
@@ -87,32 +91,41 @@
 			onLoad={gauge.loadModel}
 		/>
 	{:else if showProgressBar}
-		<div class="h-1.5 w-full overflow-hidden rounded-full bg-muted">
-			<div
-				class="h-full rounded-full transition-all duration-300 {colorLevelBgClass(
-					gauge.colorLevel
-				)}"
-				style="width: {gauge.contextPercent}%"
-			></div>
-		</div>
-
 		<div class="flex justify-between text-caption text-muted-foreground max-md:text-body-sm">
 			<span>
-				<span class={colorLevelTextClass(gauge.colorLevel)}>{gauge.contextPercent}%</span>
+				<span class={colorLevelValueTextClass(gauge.colorLevel)}>{gauge.contextPercent}%</span>
 				{t('used')}
 			</span>
 
 			<span>
-				{t('{value} remaining', { value: formatParameters(gauge.contextAvailable ?? 0) })}
+				<span class={colorLevelValueTextClass(gauge.colorLevel)}>
+					{formatParameters(gauge.contextAvailable ?? 0)}
+				</span>
+				{t('remaining')}
 			</span>
 		</div>
+
+		<!-- the gauge's own meter: blue while the context is simply being used, the warning's and
+		     then the danger's colour as it runs short -->
+		<div class="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+			<div
+				style:width="{gauge.contextPercent}%"
+				class={[
+					'h-full rounded-full transition-[width] duration-300',
+					colorLevelBgClass(gauge.colorLevel)
+				]}
+			></div>
+		</div>
 	{:else}
-		<div class="text-caption text-muted-foreground">{t('No context info available')}</div>
+		<div class="text-caption text-muted-foreground max-md:text-body-sm">
+			{t('No context info available')}
+		</div>
 	{/if}
 
 	{#if gauge.hasAnyUsage}
 		<ContextGaugeDetails
-			averageTokensPerSecond={gauge.averageTokensPerSecond}
+			averageDecodeSpeed={gauge.averageTokensPerSecond}
+			averagePrefillSpeed={gauge.averagePrefillTokensPerSecond}
 			cumulativeCacheTotal={gauge.cumulativeCacheTotal}
 			cumulativeOutput={gauge.cumulativeOutput}
 			cumulativeRead={gauge.cumulativeRead}
@@ -121,12 +134,15 @@
 			currentOutput={gauge.currentOutput}
 			currentRead={gauge.currentRead}
 			kvTotal={gauge.kvTotal}
+			speedsOnly={basic}
 			transientDetails={gauge.transientDetails}
 		/>
 	{/if}
 {/snippet}
 
-<div class={['flex flex-col gap-2', inDrawer ? 'px-4 pb-4 max-md:gap-3.5' : 'px-2 py-1.5']}>
+<!-- the shell's padding is the panel's only margin, as in the form's other panels, rather than the
+     two stacking; a drawer brings its own frame and so asks the panel for a wider one -->
+<div class={['flex flex-col gap-3', inDrawer && 'px-4 pb-4 max-md:gap-4']}>
 	{#if inDrawer}
 		{@render usage()}
 	{:else}
@@ -141,5 +157,10 @@
 
 	{@render body()}
 
-	{@render compactAction()}
+	<!-- apart from the numbers above: the button compacts now -->
+	{#if showCompactButton}
+		<div class="mt-2 flex flex-col">
+			{@render compactAction()}
+		</div>
+	{/if}
 </div>

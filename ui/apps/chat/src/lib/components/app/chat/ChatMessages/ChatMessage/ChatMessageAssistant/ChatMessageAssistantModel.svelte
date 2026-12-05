@@ -40,6 +40,7 @@
 
 			return true;
 		}}
+		triggerVariant="secondary"
 	/>
 {:else}
 	<ModelBadge model={displayedModel || undefined} onclick={handleCopyModel} />
