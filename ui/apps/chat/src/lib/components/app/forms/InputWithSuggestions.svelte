@@ -6,6 +6,10 @@
 
 	interface Props {
 		name: string;
+		/** Marks the field with a star and makes it required; on unless the argument says otherwise. */
+		required?: boolean;
+		/** Defaults to `Enter {name}`. */
+		placeholder?: string;
 		value: string;
 		suggestions?: string[];
 		isLoadingSuggestions?: boolean;
@@ -28,17 +32,21 @@
 		onInput,
 		onKeydown,
 		onSelectSuggestion,
+		placeholder,
+		required = true,
 		suggestions = [],
 		value = ''
 	}: Props = $props();
 </script>
 
 <div class="relative grid gap-1">
-	<Label class="mb-1 text-muted-foreground" for="tpl-arg-{name}">
+	<Label class="mb-1 text-muted-foreground" for="arg-{name}">
 		<span>
 			{name}
 
-			<span class="text-destructive">*</span>
+			{#if required}
+				<span class="text-destructive">*</span>
+			{/if}
 		</span>
 
 		{#if isLoadingSuggestions}
@@ -48,12 +56,13 @@
 
 	<Input
 		autocomplete="off"
-		id="tpl-arg-{name}"
+		id="arg-{name}"
 		onblur={onBlur}
 		onfocus={onFocus}
 		oninput={(e) => onInput(e.currentTarget.value)}
 		onkeydown={onKeydown}
-		placeholder={t('Enter {name}', { name })}
+		placeholder={t(placeholder ?? 'Enter {name}', { name })}
+		{required}
 		type="text"
 		{value}
 	/>

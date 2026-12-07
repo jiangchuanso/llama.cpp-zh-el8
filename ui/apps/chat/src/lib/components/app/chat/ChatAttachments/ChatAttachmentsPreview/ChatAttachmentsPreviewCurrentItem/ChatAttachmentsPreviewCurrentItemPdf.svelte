@@ -7,7 +7,7 @@
 	import { AttachmentType, MimeTypeApplication, PdfViewMode } from '#lib/enums/index.ts';
 	import { settingsStore } from '#lib/stores/settings/index.svelte.ts';
 	import type { ChatAttachmentDisplayItem } from '#lib/types/index.ts';
-	import { convertPDFToImage, convertPDFToText } from '#lib/utils/browser-only.ts';
+	import { convertPdfToImage, convertPdfToText } from '#lib/utils/browser-only.ts';
 	import { getLanguageFromFilename } from '#lib/utils/index.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { clampPdfDpi } from '#lib/utils/pdf-dpi.ts';
@@ -98,7 +98,7 @@
 				throw new Error('No PDF file available for conversion');
 			}
 
-			pdfImages = await convertPDFToImage(file, dpi);
+			pdfImages = await convertPdfToImage(file, dpi);
 		} catch (error) {
 			pdfImagesError = error instanceof Error ? error.message : t('Failed to load PDF images');
 		} finally {
@@ -128,7 +128,7 @@
 				throw new Error('No PDF file available for text extraction');
 			}
 
-			pdfText = await convertPDFToText(file);
+			pdfText = await convertPdfToText(file);
 		} catch (error) {
 			pdfTextError = error instanceof Error ? error.message : t('Failed to extract PDF text');
 		} finally {

@@ -5,6 +5,7 @@
 	import { Checkbox } from '@ggml-org/llama-ui/ui/checkbox';
 	import { ScrollArea } from '@ggml-org/llama-ui/ui/scroll-area';
 	import { UI_DATA_ATTRS } from '#lib/constants/index.ts';
+	import { useConversationSearch } from '#lib/hooks/use-conversation-search.svelte.ts';
 	import { useMarqueeSelection } from '#lib/hooks/use-marquee-selection.svelte.ts';
 	import { SvelteSet } from 'svelte/reactivity';
 
@@ -26,20 +27,14 @@
 		onConfirm
 	}: Props = $props();
 
-	let searchQuery = $state('');
+	const search = useConversationSearch(() => conversations);
 	let selectedIds = $state.raw<SvelteSet<string>>(getInitialSelectedIds());
 
 	function getInitialSelectedIds(): SvelteSet<string> {
 		return new SvelteSet(conversations.map((c) => c.id));
 	}
 
-	let filteredConversations = $derived(
-		conversations.filter((conv) => {
-			const name = conv.name || t('Untitled conversation');
-
-			return name.toLowerCase().includes(searchQuery.toLowerCase());
-		})
-	);
+	let filteredConversations = $derived(search.filtered);
 
 	let orderedIds = $derived(filteredConversations.map((c) => c.id));
 
@@ -78,7 +73,7 @@
 
 	function handleCancel() {
 		selectedIds = getInitialSelectedIds();
-		searchQuery = '';
+		search.query = '';
 		marquee.reset();
 
 		onCancel();
@@ -86,13 +81,13 @@
 
 	export function reset() {
 		selectedIds = getInitialSelectedIds();
-		searchQuery = '';
+		search.query = '';
 		marquee.reset();
 	}
 </script>
 
 <div class="space-y-4">
-	<SearchInput bind:value={searchQuery} placeholder="Search conversations..." />
+	<SearchInput bind:value={search.query} placeholder={t('Search conversations...')} />
 
 	<div class="flex items-center justify-between text-body-sm text-muted-foreground">
 		<span>
@@ -100,7 +95,7 @@
 				selected: selectedIds.size,
 				total: conversations.length
 			})}
-			{#if searchQuery}
+			{#if search.query}
 				{t('({count} shown)', { count: filteredConversations.length })}
 			{/if}
 		</span>
@@ -129,8 +124,8 @@
 					{#if filteredConversations.length === 0}
 						<tr>
 							<td class="p-8 text-center text-body-sm text-muted-foreground" colspan="3">
-								{#if searchQuery}
-									{t('No conversations found matching "{query}"', { query: searchQuery })}
+								{#if search.query}
+									{t('No conversations found matching "{query}"', { query: search.query })}
 								{:else}
 									{t('No conversations available')}
 								{/if}

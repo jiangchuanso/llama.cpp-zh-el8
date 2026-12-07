@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ServerErrorSplash } from '#lib/components/app/index.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { APP_NAME, ROUTES } from '#lib/constants/index.ts';
+	import { APP_NAME, HTTP_STATUS, ROUTES } from '#lib/constants/index.ts';
 	import { goto } from '#lib/utils/navigation.ts';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -11,8 +11,8 @@
 
 	// Check if this is an API key related error
 	let isApiKeyError = $derived(
-		status === 401 ||
-			status === 403 ||
+		status === HTTP_STATUS.UNAUTHORIZED ||
+			status === HTTP_STATUS.FORBIDDEN ||
 			error?.message?.toLowerCase().includes('access denied') ||
 			error?.message?.toLowerCase().includes('unauthorized') ||
 			error?.message?.toLowerCase().includes('invalid api key')

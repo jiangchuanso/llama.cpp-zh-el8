@@ -9,6 +9,7 @@
 	import { Check, Download, Loader2, Pause, Play, RotateCw, X } from '@lucide/svelte';
 	import * as Tooltip from '../ui/tooltip';
 	import { SIDECAR_BADGE_CLASS } from '../../models/constants';
+	import { t } from '#lib/i18n/index.ts';
 	import { formatFileSize } from '../../models/format';
 	import type {
 		ModelDownloadProgress,
@@ -81,14 +82,14 @@
 
 	let tooltipText = $derived(
 		isDownloading
-			? 'Pause downloading'
+			? t('Pause downloading')
 			: isPaused
-				? 'Resume downloading'
+				? t('Resume downloading')
 				: isDownloaded
-					? `Delete ${downloadLabel}`
+					? t('Delete {file}', { file: downloadLabel })
 					: isFailed
-						? `Retry download: ${downloadLabel}`
-						: (actionLabel ?? `Download ${downloadLabel}`)
+						? t('Retry download: {file}', { file: downloadLabel })
+						: (actionLabel ?? t('Download {file}', { file: downloadLabel }))
 	);
 
 	let downloadBytes = $derived(
@@ -176,7 +177,7 @@
 		{#if percent !== null}
 			<span class="mr-1 tabular-nums">{percent}%</span>
 		{:else if isPaused}
-			<span>Paused</span>
+			<span>{t('Paused')}</span>
 		{:else}
 			<span>{formatFileSize(downloadBytes)}</span>
 		{/if}
@@ -214,7 +215,7 @@
 	     so the two icons line up exactly; the X turns destructive on its hover -->
 	<button
 		{...props}
-		aria-label="Cancel downloading"
+		aria-label={t('Cancel downloading')}
 		class="relative grid size-3.5 shrink-0 cursor-pointer items-center justify-center text-muted-foreground/70"
 		onclick={() => onCancel?.()}
 		type="button"
@@ -230,7 +231,7 @@
 		<span
 			class="rounded-md bg-(--action-danger) px-1 py-0.5 text-caption-sm font-semibold tracking-wide text-(--fg-on-danger) uppercase"
 		>
-			Failed
+			{t('Failed')}
 		</span>
 	{/if}
 
@@ -286,7 +287,7 @@
 	>
 		{@render tooltipTrigger(tooltipText, pauseResumeChip)}
 
-		{@render tooltipTrigger('Cancel downloading', cancelChip)}
+		{@render tooltipTrigger(t('Cancel downloading'), cancelChip)}
 
 		{#if percent !== null}
 			<ModelDownloadProgressBar

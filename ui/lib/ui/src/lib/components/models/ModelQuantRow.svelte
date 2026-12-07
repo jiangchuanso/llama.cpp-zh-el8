@@ -11,6 +11,7 @@
 		OTHER_BIT_DEPTH,
 		OTHER_BIT_DEPTH_LABEL
 	} from '../../models/constants';
+	import { t } from '#lib/i18n/index.ts';
 	import type { Snippet } from 'svelte';
 	import { cubicOut } from 'svelte/easing';
 	import { slide } from 'svelte/transition';
@@ -35,7 +36,7 @@
 {#snippet labelBody()}
 	<span class="flex items-center gap-1">
 		{#if bitDepth === OTHER_BIT_DEPTH}
-			{OTHER_BIT_DEPTH_LABEL}
+			{t(OTHER_BIT_DEPTH_LABEL)}
 		{:else}
 			{bitDepth}{BIT_DEPTH_LABEL_SUFFIX}
 		{/if}
@@ -51,7 +52,7 @@
 
 	{#if memGb}
 		<span class="text-caption-sm whitespace-nowrap text-muted-foreground/60 @max-lg:whitespace-normal">
-			needs at least {memGb}{GIGABYTE_LABEL} memory
+			{t('needs at least {memory} memory', { memory: `${memGb}${GIGABYTE_LABEL}` })}
 		</span>
 	{/if}
 {/snippet}

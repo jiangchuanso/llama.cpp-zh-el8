@@ -4,8 +4,14 @@
 	import { Input } from '@ggml-org/llama-ui/ui/input';
 	import { Label } from '@ggml-org/llama-ui/ui/label';
 	import { AlertTriangle, CheckCircle, Key, RefreshCw, XCircle } from '@lucide/svelte';
-	import { HEADERS, ICON_CLASS_DEFAULT, ROUTES, SETTINGS_KEYS } from '#lib/constants/index.ts';
-	import { KeyboardKey } from '#lib/enums/index.ts';
+	import {
+		HEADERS,
+		HTTP_STATUS,
+		ICON_CLASS_DEFAULT,
+		ROUTES,
+		SETTINGS_KEYS
+	} from '#lib/constants/index.ts';
+	import { KeyboardKey, MimeTypeApplication } from '#lib/enums/index.ts';
 	import { serverStore, settingsStore } from '#lib/stores/index.ts';
 	import { goto } from '#lib/utils/navigation.ts';
 	import { serverUrl } from '#lib/utils/server-config.ts';
@@ -33,8 +39,8 @@
 		error.toLowerCase().includes('access denied') ||
 			error.toLowerCase().includes('invalid api key') ||
 			error.toLowerCase().includes('unauthorized') ||
-			error.toLowerCase().includes('401') ||
-			error.toLowerCase().includes('403')
+			error.toLowerCase().includes(String(HTTP_STATUS.UNAUTHORIZED)) ||
+			error.toLowerCase().includes(String(HTTP_STATUS.FORBIDDEN))
 	);
 
 	let apiKeyInput = $state('');
@@ -71,7 +77,7 @@
 			// Test the API key by making a real request to the server
 			const response = await fetch(serverUrl('/props'), {
 				headers: {
-					'Content-Type': 'application/json',
+					[HEADERS.CONTENT_TYPE]: MimeTypeApplication.JSON,
 					[HEADERS.AUTHORIZATION]: `${HEADERS.BEARER}${apiKeyInput.trim()}`
 				}
 			});
@@ -88,7 +94,10 @@
 				// API key is invalid - User Story A
 				apiKeyState = 'error';
 
-				if (response.status === 401 || response.status === 403) {
+				if (
+					response.status === HTTP_STATUS.UNAUTHORIZED ||
+					response.status === HTTP_STATUS.FORBIDDEN
+				) {
 					apiKeyError = 'Invalid API key - please check and try again';
 				} else {
 					apiKeyError = t('Authentication failed ({status})', { status: response.status });
