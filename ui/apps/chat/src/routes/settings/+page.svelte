@@ -23,7 +23,7 @@
 	</div>
 
 	<SettingsChat
-		mobileHeaderClass="top-(--settings-tabs-top) z-[25] data-stuck:before:absolute data-stuck:before:inset-x-0 data-stuck:before:bottom-full data-stuck:before:h-(--settings-tabs-top) data-stuck:before:bg-background"
+		mobileHeaderClass="top-(--settings-tabs-top) z-25 data-stuck:before:absolute data-stuck:before:inset-x-0 data-stuck:before:bottom-full data-stuck:before:h-(--settings-tabs-top) data-stuck:before:bg-background"
 		onClose={() => toast.success(t('Settings saved'))}
 	/>
 </div>

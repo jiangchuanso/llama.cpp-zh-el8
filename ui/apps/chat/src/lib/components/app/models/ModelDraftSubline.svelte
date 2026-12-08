@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Check } from '@lucide/svelte';
 	import { t } from '#lib/i18n/index.ts';
-	import { MODEL_BADGE_CLASS, MODEL_VARIANT_BADGE_CLASS } from '#lib/constants/index.ts';
+	import { MODEL_QUANT_BADGE_CLASS, MODEL_VARIANT_BADGE_CLASS } from '#lib/constants/index.ts';
 	import { ModelRowDownloadState } from '#lib/enums/index.ts';
 
 	interface Props {
@@ -37,7 +37,7 @@
 	<span class={MODEL_VARIANT_BADGE_CLASS}>{kind}</span>
 
 	{#if quant}
-		<span class={MODEL_BADGE_CLASS}>{quant}</span>
+		<span class={MODEL_QUANT_BADGE_CLASS}>{quant}</span>
 	{/if}
 
 	{#if state === ModelRowDownloadState.DOWNLOADED}

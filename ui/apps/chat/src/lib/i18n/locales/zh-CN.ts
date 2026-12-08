@@ -1182,4 +1182,8 @@ export const ZH_CN: Record<string, string> = {
 	'Use for dictation': '用于听写',
 	'Hide quants': '隐藏量化信息',
 	'Show quants': '显示量化信息',
+	'Revert {seconds}s': '撤销 {seconds} 秒',
+	'Put back the value before this change': '恢复到本次修改前的值',
+	'Custom JSON is not valid JSON, so it was not saved': '自定义 JSON 格式无效，未保存',
+	'{label} needs a number': '{label} 需要填写数字',
 };

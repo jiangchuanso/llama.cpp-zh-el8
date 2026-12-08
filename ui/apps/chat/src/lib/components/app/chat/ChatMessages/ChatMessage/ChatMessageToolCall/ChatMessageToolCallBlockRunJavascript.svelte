@@ -6,6 +6,7 @@
 	import { SyntaxHighlightedCode } from '#lib/components/app/index.ts';
 	import { MAX_HEIGHT_CODE_BLOCK } from '#lib/constants/index.ts';
 	import { FileTypeText } from '#lib/enums/index.ts';
+	import { useFullHeightBlocks } from '#lib/hooks/use-full-height-blocks.svelte.ts';
 	import type { AgenticSection } from '#lib/types/index.ts';
 
 	interface Props {
@@ -16,6 +17,8 @@
 	}
 
 	let { isStreaming, onToggle, open, section }: Props = $props();
+
+	const { fullHeightBlocks } = useFullHeightBlocks();
 
 	const runJsMeta = $derived(parseRunJavascriptMeta(section));
 </script>
@@ -39,7 +42,7 @@
 				<SyntaxHighlightedCode
 					code={meta.code}
 					language={FileTypeText.JAVASCRIPT}
-					maxHeight={MAX_HEIGHT_CODE_BLOCK}
+					maxHeight={fullHeightBlocks ? undefined : MAX_HEIGHT_CODE_BLOCK}
 					streaming={ctx.isCodeStreaming}
 				/>
 			</div>
@@ -47,7 +50,7 @@
 			<SyntaxHighlightedCode
 				code={meta.code}
 				language={FileTypeText.JAVASCRIPT}
-				maxHeight={MAX_HEIGHT_CODE_BLOCK}
+				maxHeight={fullHeightBlocks ? undefined : MAX_HEIGHT_CODE_BLOCK}
 				streaming={ctx.isCodeStreaming}
 			/>
 
@@ -66,7 +69,7 @@
 					<SyntaxHighlightedCode
 						code={section.toolResult}
 						language={FileTypeText.JAVASCRIPT}
-						maxHeight={MAX_HEIGHT_CODE_BLOCK}
+						maxHeight={fullHeightBlocks ? undefined : MAX_HEIGHT_CODE_BLOCK}
 					/>
 				</div>
 			{:else}
