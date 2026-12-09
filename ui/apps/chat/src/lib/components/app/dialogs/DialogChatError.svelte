@@ -1,7 +1,6 @@
 <script lang="ts">
 	import * as AlertDialog from '@ggml-org/llama-ui/ui/alert-dialog';
 	import { t } from '#lib/i18n/index.ts';
-	import { AlertTriangle, TimerOff } from '@lucide/svelte';
 	import { ErrorDialogType } from '#lib/enums/index.ts';
 
 	interface Props {
@@ -21,7 +20,6 @@
 			? 'The request did not receive a response from the server before timing out.'
 			: 'The server responded with an error message. Review the details below.'
 	);
-	const iconClass = $derived(isTimeout ? 'text-destructive' : 'text-amber-500');
 	const badgeClass = $derived(
 		isTimeout
 			? 'border-destructive/40 bg-destructive/10 text-destructive'
@@ -37,15 +35,7 @@
 <AlertDialog.Root onOpenChange={handleOpenChange} {open}>
 	<AlertDialog.Content>
 		<AlertDialog.Header>
-			<AlertDialog.Title class="flex items-center gap-2">
-				{#if isTimeout}
-					<TimerOff class={`size-icon-lg ${iconClass}`} />
-				{:else}
-					<AlertTriangle class={`size-icon-lg ${iconClass}`} />
-				{/if}
-
-				{t(title)}
-			</AlertDialog.Title>
+			<AlertDialog.Title>{t(title)}</AlertDialog.Title>
 
 			<AlertDialog.Description>
 				{t(description)}

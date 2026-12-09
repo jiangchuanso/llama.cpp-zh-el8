@@ -872,7 +872,10 @@ export class ModelStatusManager {
 		await ModelsService.watchModelEvents(signal, (event) => this.applyStatusEvent(event));
 	}
 
-	private setPausedDownload(repoWithTag: string, progress: ModelDownloadFilesProgress | null): void {
+	private setPausedDownload(
+		repoWithTag: string,
+		progress: ModelDownloadFilesProgress | null
+	): void {
 		this.pausedDownloads.set(repoWithTag, progress);
 	}
 

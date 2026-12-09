@@ -129,11 +129,6 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
 		return this.contextSizeOf(this.activeModelId);
 	}
 
-	/** The context window of `model`, null while unknown. */
-	contextSizeOf(model: string | null | undefined): number | null {
-		return model ? this.props.getModelContextSize(model) : null;
-	}
-
 	/**
 	 * Model the active conversation view resolves to. Router mode: the user's
 	 * selection first, then the conversation's own model. Otherwise the single
@@ -220,6 +215,11 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
 		return [...this.groupOpenState]
 			.filter(([id, open]) => !open && id.startsWith(head))
 			.map(([id]) => id.slice(head.length));
+	}
+
+	/** The context window of `model`, null while unknown. */
+	contextSizeOf(model: string | null | undefined): number | null {
+		return model ? this.props.getModelContextSize(model) : null;
 	}
 
 	/**

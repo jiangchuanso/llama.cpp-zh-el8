@@ -2,7 +2,6 @@
 	import * as AlertDialog from '@ggml-org/llama-ui/ui/alert-dialog';
 	import { Button } from '@ggml-org/llama-ui/ui/button';
 	import { Input } from '@ggml-org/llama-ui/ui/input';
-	import { Pencil } from '@lucide/svelte';
 	import { t } from '#lib/i18n/index.ts';
 
 	interface Props {
@@ -54,10 +53,7 @@
 <AlertDialog.Root bind:open onOpenChange={handleOpenChange}>
 	<AlertDialog.Content>
 		<AlertDialog.Header>
-			<AlertDialog.Title class="flex items-center gap-2">
-				<Pencil class="size-icon-lg" />
-				{t('Rename conversation')}
-			</AlertDialog.Title>
+			<AlertDialog.Title>{t('Rename conversation')}</AlertDialog.Title>
 
 			<AlertDialog.Description
 				>{t('Choose a new title for this conversation.')}</AlertDialog.Description

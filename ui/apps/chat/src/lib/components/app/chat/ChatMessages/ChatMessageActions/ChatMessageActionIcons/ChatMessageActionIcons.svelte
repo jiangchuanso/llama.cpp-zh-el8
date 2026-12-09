@@ -160,7 +160,6 @@
 				}
 			)
 		: t('Are you sure you want to delete this message? This action cannot be undone.')}
-	icon={Trash2}
 	onCancel={() => messageActions.setShowDeleteDialog(false)}
 	onConfirm={handleConfirmDelete}
 	open={messageActions.showDeleteDialog}
@@ -172,7 +171,6 @@
 	cancelText={t('Cancel')}
 	confirmText={t('Fork')}
 	description={t('Create a new conversation branching from this message.')}
-	icon={GitBranch}
 	onCancel={() => messageActions.setShowForkDialog(false)}
 	onConfirm={handleConfirmFork}
 	open={messageActions.showForkDialog}

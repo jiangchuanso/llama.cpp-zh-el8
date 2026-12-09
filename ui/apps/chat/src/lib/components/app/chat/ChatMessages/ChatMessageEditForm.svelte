@@ -2,7 +2,7 @@
 	import { Button } from '@ggml-org/llama-ui/ui/button';
 	import { t } from '#lib/i18n/index.ts';
 	import { Switch } from '@ggml-org/llama-ui/ui/switch';
-	import { AlertTriangle, X } from '@lucide/svelte';
+	import { X } from '@lucide/svelte';
 	import { ChatForm, DialogConfirmation } from '#lib/components/app/index.ts';
 	import { getChatMessageEditContext } from '#lib/contexts/index.ts';
 	import { KeyboardKey, MessageRole } from '#lib/enums/index.ts';
@@ -150,7 +150,6 @@
 	cancelText={t('Keep editing')}
 	confirmText={t('Discard')}
 	description={t('You have unsaved changes. Are you sure you want to discard them?')}
-	icon={AlertTriangle}
 	onCancel={() => (showDiscardDialog = false)}
 	onConfirm={editCtx.cancel}
 	title={t('Discard changes?')}

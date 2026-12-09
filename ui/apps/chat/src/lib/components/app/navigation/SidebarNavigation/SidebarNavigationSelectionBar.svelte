@@ -160,7 +160,7 @@
 			tooltipSide={TooltipSide.TOP}
 		/>
 
-		<div aria-hidden="true" class="mx-1 h-4 w-px bg-border"></div>
+		<div aria-hidden="true" class="mx-1 h-4 w-px bg-divider"></div>
 
 		<ActionIcon
 			ariaLabel={t('Exit bulk selection mode')}
@@ -186,16 +186,11 @@
 
 <DialogConfirmation
 	bind:open={showDeleteDialog}
-	cancelText="Cancel"
+	cancelText={t('Cancel')}
 	confirmText={selectedCount === 1 ? t('Delete') : t('Delete {count}', { count: selectedCount })}
 	description={selectedCount === 1
-		? t(
-				'This action cannot be undone. The selected conversation and its messages will be permanently removed, including any forks.'
-			)
-		: t(
-				'This action cannot be undone. The selected conversations and their messages will be permanently removed, including any forks.'
-			)}
-	icon={Trash2}
+		? t('This action cannot be undone. The selected conversation and its messages will be permanently removed, including any forks.')
+		: t('This action cannot be undone. The selected conversations and their messages will be permanently removed, including any forks.')}
 	onCancel={handleDeleteCancel}
 	onConfirm={handleDeleteConfirm}
 	title={t('Delete {count} conversations', { count: selectedCount })}

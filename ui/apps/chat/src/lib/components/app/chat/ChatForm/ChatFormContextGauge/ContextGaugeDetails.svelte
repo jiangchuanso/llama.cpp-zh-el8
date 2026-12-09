@@ -78,7 +78,7 @@
 {/snippet}
 
 <div
-	class="mt-1 flex flex-col gap-4 border-t border-border/50 pt-4 text-caption max-md:text-body-sm"
+	class="mt-1 flex flex-col gap-4 border-t border-divider pt-4 text-caption max-md:text-body-sm"
 >
 	<!-- the run's own summary, always in view: not one turn's speed but every token of that phase
 	     over every millisecond the run spent on it -->
@@ -178,7 +178,7 @@
 										/>
 									{/if}
 
-									<div class="mt-1 border-t border-border/30 pt-2.5">
+									<div class="mt-1 border-t border-divider pt-2.5">
 										<div class="flex justify-between">
 											<span class="text-muted-foreground">{t('KV cache total')}</span>
 
