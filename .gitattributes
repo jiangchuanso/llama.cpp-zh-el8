@@ -3,3 +3,6 @@
 # target hosts with "bad interpreter: No such file or directory", so force LF
 # for the test helpers. Scoped to this directory to leave upstream files alone.
 packaging/test/*.sh text eol=lf
+
+vendor/wuffs/wuffs-v0.4.c linguist-generated=true -diff
+vendor/miniaudio/miniaudio.h linguist-generated=true
