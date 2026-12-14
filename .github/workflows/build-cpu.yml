@@ -156,7 +156,7 @@ jobs:
           dnf -y install --setopt=install_weak_deps=False \
             git git-lfs wget which tar jq \
             gcc-toolset-14 \
-            make cmake ninja-build \
+            make cmake \
             openssl-devel libjpeg-turbo-devel \
             python3.11 python3.11-pip python3.11-devel \
             glibc-langpack-en
@@ -208,7 +208,7 @@ jobs:
           echo "C/CXX flags:$FLAGS"
           if [ "$OPT_LTO" = ON ]; then echo "experimental: LTO enabled"; fi
           # $ORIGIN: prefer the gcc-toolset runtimes bundled below over the system ones
-          cmake -B build -G Ninja \
+          cmake -B build \
             -DGGML_NATIVE=OFF \
             -DGGML_BACKEND_DL=ON \
             -DGGML_CPU_ALL_VARIANTS=ON \
