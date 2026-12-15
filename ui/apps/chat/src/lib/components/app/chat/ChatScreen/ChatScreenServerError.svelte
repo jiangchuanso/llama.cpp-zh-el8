@@ -5,7 +5,8 @@
 	import { serverStore } from '#lib/stores/index.ts';
 	import { t } from '#lib/i18n/index.ts';
 
-	let hasError = $derived(!!serverStore.error);
+	// a server still starting is retried quietly at first (serverStore.isConnecting)
+	let hasError = $derived(!!serverStore.error && !serverStore.isConnecting);
 	let isLoadingModel = $derived(serverStore.status === HTTP_STATUS.SERVICE_UNAVAILABLE);
 </script>
 

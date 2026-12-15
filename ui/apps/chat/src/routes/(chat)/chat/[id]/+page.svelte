@@ -3,7 +3,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { APP_NAME, ROUTES } from '#lib/constants/index.ts';
 	import { useDeepLinkParams } from '#lib/hooks/use-deep-link-params.svelte.ts';
-	import { chatStore, conversationsStore, modelsStore } from '#lib/stores/index.ts';
+	import { chatStore, conversationsStore, modelsStore, uiStore } from '#lib/stores/index.ts';
 	import { goto } from '#lib/utils/navigation.ts';
 	import { afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -12,7 +12,13 @@
 	let chatId = $derived(page.params.id);
 	let currentChatId: string | undefined = undefined;
 
-	const deepLink = useDeepLinkParams((query) => chatStore.sendMessage(query));
+	const deepLink = useDeepLinkParams(async (query) => {
+		try {
+			await chatStore.sendMessage(query);
+		} finally {
+			uiStore.deepLinkPrompt = null;
+		}
+	});
 
 	// Track if URL params have been processed for this chat
 	let urlParamsProcessed = $state(false);

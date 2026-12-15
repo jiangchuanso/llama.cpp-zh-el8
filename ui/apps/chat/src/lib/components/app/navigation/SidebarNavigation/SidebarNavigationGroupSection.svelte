@@ -11,7 +11,6 @@
 		DropdownMenuActions
 	} from '#lib/components/app/index.ts';
 	import {
-		SIDEBAR_ROW_SLIDE_MS,
 		SIDEBAR_SECTION_IDS,
 		SIDEBAR_SECTION_PREVIEW_COUNT,
 		SIDEBAR_SHOW_MORE_ROW_CLASS
@@ -27,7 +26,7 @@
 	import type { ConversationTreeItem } from '#lib/utils/index.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import type { Snippet } from 'svelte';
-	import { slide } from 'svelte/transition';
+	import { fade } from 'svelte/transition';
 
 	interface Props {
 		class?: string;
@@ -139,7 +138,10 @@
 		><Collapsible.Content>
 			<ul class="flex w-full min-w-0 flex-col md:gap-0.5 {className}">
 				{#each shownItems as { conversation, depth } (conversation.id)}
-					<li transition:slide={{ duration: SIDEBAR_ROW_SLIDE_MS }} class="group/item relative p-0">
+					<li
+						transition:fade={uiStore.sidebarRowTransition(sectionId)}
+						class="group/item relative p-0"
+					>
 						{@render conversationRow(conversation, depth)}
 					</li>
 				{:else}
