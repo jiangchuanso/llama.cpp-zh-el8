@@ -10,8 +10,7 @@
 		SettingsChatFields,
 		SettingsChatImportExportTab,
 		SettingsChatMobileHeader,
-		SettingsChatVoiceTab,
-		SettingsHuggingFaceAccount
+		SettingsChatVoiceTab
 	} from '#lib/components/app/settings/index.ts';
 	import SettingsGroup from '#lib/components/app/settings/SettingsGroup.svelte';
 	import type { SettingsFieldGroup } from '#lib/constants/index.ts';
@@ -450,8 +449,6 @@
 				{/if}
 
 				{@render essentials([...featureFields, ...textFields])}
-
-				<SettingsHuggingFaceAccount />
 
 				<SettingsChatImportExportTab parts={['export', 'import']} />
 

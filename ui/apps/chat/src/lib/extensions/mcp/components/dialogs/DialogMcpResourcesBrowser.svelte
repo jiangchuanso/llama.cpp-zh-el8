@@ -15,12 +15,11 @@
 		MCPResourceInfo,
 		MCPResourceTemplateInfo
 	} from '#lib/extensions/mcp/types.ts';
-	import { t } from '#lib/i18n/index.ts';
-
 	import { getResourceDisplayName } from '#lib/extensions/mcp/utils.ts';
 	import { deviceStore } from '#lib/stores/index.ts';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { toast } from 'svelte-sonner';
+	import { t } from '#lib/i18n/index.ts';
 
 	interface Props {
 		open?: boolean;
@@ -114,7 +113,7 @@
 			if (content) {
 				templatePreviewContent = content;
 			} else {
-				templatePreviewError = 'Failed to read resource';
+				templatePreviewError = t('Failed to read resource');
 			}
 		} catch (error) {
 			templatePreviewError = error instanceof Error ? error.message : t('Unknown error');
@@ -140,11 +139,7 @@
 					await mcpStore.attachResource(knownResource.uri);
 				}
 
-				toast.success(
-					t('Resource attached: {name}', {
-						name: knownResource.title || knownResource.name
-					})
-				);
+				toast.success(t('Resource attached: {name}', { name: knownResource.title || knownResource.name }));
 			} else {
 				if (mcpStore.resources.isAttached(templatePreviewUri)) {
 					toast.info(t('Resource already attached'));
@@ -278,7 +273,7 @@
 			</Dialog.Title>
 
 			<Dialog.Description>
-				{t('Browse and attach resources from connected MCP servers to your chat context.')}
+				{t('Browse and attach resources from your MCP servers to your chat context.')}
 			</Dialog.Description>
 
 			<!-- the body is flush with the dialog, so the corner close needs its own inset -->
@@ -332,7 +327,7 @@
 							</div>
 						{:else if templatePreviewError}
 							<div class="flex flex-1 flex-col items-center justify-center gap-2 text-fg-danger">
-								<span class="text-body-sm">{t(templatePreviewError)}</span>
+								<span class="text-body-sm">{templatePreviewError}</span>
 
 								<Button
 									onclick={() => {
@@ -404,9 +399,7 @@
 						<Plus class="mr-2 {ICON_CLASS_DEFAULT}" />
 					{/if}
 
-					{t('Attach')} {selectedResources.size > 0
-						? `(${selectedResources.size})`
-						: t('Resource')}
+					{t('Attach')} {selectedResources.size > 0 ? `(${selectedResources.size})` : t('Resource')}
 				</Button>
 			{/if}
 		</Dialog.Footer>

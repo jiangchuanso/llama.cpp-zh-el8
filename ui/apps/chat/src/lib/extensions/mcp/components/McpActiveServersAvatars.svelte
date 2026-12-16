@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { t } from '#lib/i18n/index.ts';
 	import * as Tooltip from '@ggml-org/llama-ui/ui/tooltip';
 	import { McpLogo } from '#lib/components/app/misc/index.ts';
 	import { ICON_CLASS_DEFAULT } from '#lib/constants/index.ts';
@@ -8,6 +7,7 @@
 	import { HealthCheckStatus } from '#lib/extensions/mcp/enums.ts';
 	import { mcpStore } from '#lib/extensions/mcp/stores/index.svelte.ts';
 	import { conversationsStore } from '#lib/stores/index.ts';
+	import { t } from '#lib/i18n/index.ts';
 
 	interface Props {
 		class?: string;
@@ -64,7 +64,7 @@
 			</Tooltip.Trigger>
 
 			<Tooltip.Content>
-				<p>{t('MCP Servers')}</p>
+				<p>{t('MCP servers')}</p>
 			</Tooltip.Content>
 		</Tooltip.Root>
 	</button>

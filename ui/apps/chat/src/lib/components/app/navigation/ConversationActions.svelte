@@ -21,6 +21,7 @@
 		SHORTCUT_EXPORT_CONVERSATION
 	} from '#lib/constants/index.ts';
 	import type { MenuKind } from '#lib/enums/index.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import {
 		conversationsStore,
 		groupsStore,
@@ -109,7 +110,7 @@
 		},
 		{
 			icon: Pencil,
-			label: 'Edit',
+			label: t('Rename'),
 			onclick: run(() => uiStore.openConversationRename(conversation.id)),
 			shortcut: isActive ? SHORTCUT_EDIT_CONVERSATION : undefined
 		},

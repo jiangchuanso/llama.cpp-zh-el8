@@ -15,11 +15,11 @@
 <AlertDialog.Root bind:open {onOpenChange}>
 	<AlertDialog.Content>
 		<AlertDialog.Header>
-			<AlertDialog.Title>{t('Delete Server')}</AlertDialog.Title>
+			<AlertDialog.Title>{t('Remove MCP server')}</AlertDialog.Title>
 
 			<AlertDialog.Description>
-				{t('Are you sure you want to delete')} <strong>{displayName}</strong>{t(
-					'? This action cannot be undone.'
+				{t('Remove')} <strong>{displayName}</strong>{t(
+					'? Its tools, prompts and resources leave your chats. This cannot be undone.'
 				)}
 			</AlertDialog.Description>
 		</AlertDialog.Header>
@@ -27,7 +27,7 @@
 		<AlertDialog.Footer>
 			<AlertDialog.Cancel>{t('Cancel')}</AlertDialog.Cancel>
 
-			<AlertDialog.Action onclick={onConfirm} variant="destructive">Delete</AlertDialog.Action>
+			<AlertDialog.Action onclick={onConfirm} variant="destructive">{t('Remove')}</AlertDialog.Action>
 		</AlertDialog.Footer>
 	</AlertDialog.Content>
 </AlertDialog.Root>
