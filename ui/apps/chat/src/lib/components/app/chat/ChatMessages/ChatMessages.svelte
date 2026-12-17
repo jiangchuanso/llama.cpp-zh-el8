@@ -31,11 +31,9 @@
 		},
 
 		copy: async (message: DatabaseMessage, contentOverride?: string) => {
-			const asPlainText = Boolean(currentConfig.copyTextAttachmentsAsPlainText);
 			const clipboardContent = formatMessageForClipboard(
 				contentOverride ?? message.content,
-				message.extra,
-				asPlainText
+				message.extra
 			);
 
 			await copyToClipboard(clipboardContent, t('Message copied to clipboard'));
@@ -256,11 +254,12 @@
 			/>
 		{/each}
 
-		{#if conversationsStore.activeConversation && agenticStore.getPendingSteeringMessageContent(conversationsStore.activeConversation!.id)}
+		{#if conversationsStore.activeConversation && agenticStore.getPendingSteeringMessageContent(conversationsStore.activeConversation!.id) !== null}
 			{@const convId = conversationsStore.activeConversation!.id}
 			{@const pendingContent = agenticStore.getPendingSteeringMessageContent(convId)}
 
-			{#if pendingContent}
+			<!-- a voice message can go without text: its clip is the message -->
+			{#if pendingContent !== null}
 				<ChatMessageUserPending
 					class="mx-auto mt-8 w-full max-w-3xl"
 					content={pendingContent}
@@ -271,11 +270,11 @@
 					onSendImmediately={() => chatStore.abortCurrentFlow(convId)}
 				/>
 			{/if}
-		{:else if conversationsStore.activeConversation && chatStore.getPendingMessageContent(conversationsStore.activeConversation!.id)}
+		{:else if conversationsStore.activeConversation && chatStore.getPendingMessageContent(conversationsStore.activeConversation!.id) !== null}
 			{@const convId = conversationsStore.activeConversation!.id}
 			{@const pendingContent = chatStore.getPendingMessageContent(convId)}
 
-			{#if pendingContent}
+			{#if pendingContent !== null}
 				<ChatMessageUserPending
 					class="mx-auto mt-8 w-full max-w-3xl"
 					content={pendingContent}

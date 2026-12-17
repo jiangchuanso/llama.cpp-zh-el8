@@ -14,8 +14,8 @@ import {
 	CONTROL_ACTION,
 	HEADERS,
 	HTTP_STATUS,
+	IMAGE,
 	LEGACY_AGENTIC_REGEX,
-	SETTINGS_KEYS,
 	SSE_DATA_PREFIX,
 	SSE_DONE_MARKER,
 	SSE_LINE_SEPARATOR,
@@ -35,7 +35,6 @@ import {
 	StreamConnectionState
 } from '#lib/enums/index.ts';
 import { modelsStore } from '#lib/stores/models/index.svelte.ts';
-import { settingsStore } from '#lib/stores/settings/index.svelte.ts';
 import { t } from '#lib/i18n/index.ts';
 import type {
 	ApiChatCompletionToolCall,
@@ -178,7 +177,7 @@ export class ChatService {
 			const mediaParts = await toolResultMediaParts(
 				message.extra ?? [],
 				{ audio: options.audioInput === true, vision: options.visionInput === true },
-				settingsStore.getConfig(SETTINGS_KEYS.MAX_IMAGE_RESOLUTION)
+				IMAGE.MAX_MEGAPIXELS
 			);
 
 			return {
@@ -254,9 +253,7 @@ export class ChatService {
 		);
 
 		for (const image of imageFiles) {
-			contentParts.push(
-				await imageContentPart(image, settingsStore.getConfig(SETTINGS_KEYS.MAX_IMAGE_RESOLUTION))
-			);
+			contentParts.push(await imageContentPart(image, IMAGE.MAX_MEGAPIXELS));
 		}
 
 		const audioFiles = message.extra.filter(
