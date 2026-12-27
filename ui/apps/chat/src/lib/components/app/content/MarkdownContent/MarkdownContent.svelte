@@ -27,19 +27,17 @@
 		MARKDOWN_DATA_ATTRS,
 		MERMAID_BLOCK_CLASS,
 		MERMAID_LANGUAGE,
-		SETTINGS_KEYS,
 		SVG
 	} from '#lib/constants/index.ts';
-	import { AttachmentType, BooleanString, ColorMode, UrlProtocol } from '#lib/enums/index.ts';
+	import { AttachmentType, BooleanString, UrlProtocol } from '#lib/enums/index.ts';
 	import { createStickToBottom } from '#lib/hooks/use-stick-to-bottom.svelte.ts';
-	import { mediaGalleryStore, settingsStore } from '#lib/stores/index.ts';
+	import { mediaGalleryStore } from '#lib/stores/index.ts';
 	import type { DatabaseMessageExtra } from '#lib/types/database.js';
 	import { t } from '#lib/i18n/index.ts';
 	import {
 		copyCodeToClipboard,
 		copyToClipboard,
 		getImageErrorFallbackHtml,
-		loadHighlightTheme,
 		preprocessLaTeX,
 		splitGluedClosingCodeFences
 	} from '#lib/utils/index.ts';
@@ -53,7 +51,6 @@
 	import DOMPurify from 'dompurify';
 	import type { Root as HastRoot, RootContent as HastRootContent } from 'hast';
 	import type { Root as MdastRoot } from 'mdast';
-	import { mode } from 'mode-watcher';
 	import { onDestroy, tick } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
 
@@ -624,13 +621,6 @@
 	}
 
 	$effect(() => {
-		const currentMode = mode.current;
-		const isDark = currentMode === ColorMode.DARK;
-
-		loadHighlightTheme(isDark);
-	});
-
-	$effect(() => {
 		updateRenderedBlocks(content);
 	});
 
@@ -659,13 +649,7 @@
 	});
 </script>
 
-<MarkdownSurface
-	bind:ref={containerRef}
-	class="{className}{settingsStore.config[SETTINGS_KEYS.FULL_HEIGHT_BLOCKS]
-		? ' full-height-code-blocks'
-		: ''}"
-	onclick={handleContentClick}
->
+<MarkdownSurface bind:ref={containerRef} class={className} onclick={handleContentClick}>
 	{#each renderedBlocks as block (block.id)}
 		<div class="markdown-block" {...{ [MARKDOWN_DATA_ATTRS.BLOCK_ID]: block.id }}>
 			{@html block.html}

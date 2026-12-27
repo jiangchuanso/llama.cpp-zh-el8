@@ -25,7 +25,6 @@
 		TOOL_RUNTIME_SCROLL_AT_BOTTOM_THRESHOLD_PX
 	} from '#lib/constants/index.ts';
 	import { AgenticSectionType, AttachmentType } from '#lib/enums/index.ts';
-	import { useFullHeightBlocks } from '#lib/hooks/use-full-height-blocks.svelte.ts';
 	import { backgroundTasksStore } from '#lib/stores/index.ts';
 	import type { AgenticSection, DatabaseMessageExtra, ToolResultLine } from '#lib/types/index.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -148,9 +147,7 @@
 				: 'exit-badge failure'
 	);
 
-	const { fullHeightBlocks } = useFullHeightBlocks();
-
-	const autoScroll = $derived(isLive && !fullHeightBlocks);
+	const autoScroll = $derived(isLive);
 
 	const SCROLL_BOTTOM_THRESHOLD_PX = TOOL_RUNTIME_SCROLL_AT_BOTTOM_THRESHOLD_PX;
 
@@ -232,8 +229,7 @@
 	});
 
 	$effect(() => {
-		// Reset on stream end so the next render (full-height) starts
-		// pinned.
+		// Reset on stream end so the next render starts pinned.
 		if (!isLive) {
 			userScrolledUp = false;
 			lastScrollTop = 0;
@@ -302,11 +298,7 @@
 					<span>{execShellError}</span>
 				</div>
 			{:else if section.toolResult}
-				<div
-					bind:this={scrollEl}
-					class={['terminal-output', !fullHeightBlocks && 'is-clamped']}
-					onscroll={handleScrollEvent}
-				>
+				<div bind:this={scrollEl} class="terminal-output" onscroll={handleScrollEvent}>
 					{#each outputLines as line, i (i)}
 						<div class="font-mono text-caption leading-relaxed whitespace-pre-wrap">
 							{line.text}
@@ -384,7 +376,7 @@
 		word-break: break-word;
 	}
 
-	.terminal-output.is-clamped {
+	.terminal-output {
 		max-height: 28rem;
 		overflow-y: auto;
 		scrollbar-gutter: stable;

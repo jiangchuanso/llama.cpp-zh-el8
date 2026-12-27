@@ -85,6 +85,8 @@
 			if (response.ok) {
 				// API key is valid - User Story B
 				apiKeyState = 'success';
+				// the settings in ui.json could not be read without the key
+				void settingsStore.syncWithFile();
 
 				// Show success state briefly, then navigate to home
 				setTimeout(() => {

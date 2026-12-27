@@ -1,7 +1,5 @@
 <script lang="ts">
 	import ModelLoadHighlight from '../ModelLoadHighlight.svelte';
-	import ModelsSelectorReasoning from './ModelsSelectorReasoning.svelte';
-	import ModelsSelectorReasoningBadge from './ModelsSelectorReasoningBadge.svelte';
 	import { buttonVariants } from '@ggml-org/llama-ui/ui/button';
 	import * as DropdownMenu from '@ggml-org/llama-ui/ui/dropdown-menu';
 	import * as Tooltip from '@ggml-org/llama-ui/ui/tooltip';
@@ -50,8 +48,6 @@
 		onManageModels?: () => void;
 		onModelKeyAction?: (modelId: string, unload: boolean) => void;
 		onSearchKeyDown?: (event: KeyboardEvent) => void;
-		/** The chat's reasoning effort in place of the manager entry at the foot. */
-		showReasoning?: boolean;
 		/** The trigger's look: clear under the chat form, a secondary button beside a message. */
 		triggerVariant?: 'ghost' | 'secondary';
 	}
@@ -67,7 +63,6 @@
 		onSearchKeyDown,
 		open = $bindable(false),
 		showOrgName = false,
-		showReasoning = false,
 		showTriggerBadges = false,
 		triggerVariant = 'ghost'
 	}: Props = $props();
@@ -92,6 +87,9 @@
 	const cardAnchor = $derived(open ? chatFormCardAnchor(triggerRef) : null);
 
 	const selectedOption = $derived(ms.getDisplayOption());
+	const empty = $derived(
+		ms.isEmpty && !modelsStore.status.getDownloadEntries().some((entry) => !entry.isPaused)
+	);
 	const triggerModel = $derived(selectedOption?.model ?? null);
 
 	let triggerStatus = $derived(
@@ -151,11 +149,6 @@
 				modelId={selectedOption.model}
 				showDraftQuant
 			/>
-
-			<!-- in the model's column -->
-			{#if showReasoning}
-				<ModelsSelectorReasoningBadge />
-			{/if}
 		{:else}
 			<span class="min-w-0 font-medium">{t('Select model')}</span>
 		{/if}
@@ -247,8 +240,8 @@
 	>
 		<DropdownMenuSearchable
 			emptyMessage={ms.emptyMessage}
-			footer={showReasoning || uiStore.isModelsManagerShown ? pickerFooter : undefined}
-			isEmpty={ms.isEmpty && ms.isCurrentModelInCache}
+			footer={uiStore.isModelsManagerShown ? pickerFooter : undefined}
+			isEmpty={empty && ms.isCurrentModelInCache}
 			onSearchChange={(v) => ms.setSearchTerm(v)}
 			{onSearchKeyDown}
 			placeholder={t('Search models...')}
@@ -263,26 +256,21 @@
 	</DropdownMenu.Content>
 </DropdownMenu.Root>
 
-<!-- the reasoning effort when the model has one; otherwise the way into the full manager, which hides with the
-manager's other entry points -->
+<!-- the way into the full manager, which hides with the manager's other entry points -->
 {#snippet pickerFooter()}
-	{#if showReasoning}
-		<ModelsSelectorReasoning />
-	{:else}
-		<!-- the same inset and padding as the rows above, so the foot reads as part of the list -->
-		<DropdownMenu.Group class="px-1.5">
-			<DropdownMenu.Item class="gap-2 p-2" onSelect={handleManageModels}>
-				<MODEL_ICON class="size-icon-md shrink-0 text-muted-foreground" />
+	<!-- the same inset and padding as the rows above, so the foot reads as part of the list -->
+	<DropdownMenu.Group class="px-1.5">
+		<DropdownMenu.Item class="gap-2 p-2" onSelect={handleManageModels}>
+			<MODEL_ICON class="size-icon-md shrink-0 text-muted-foreground" />
 
-				{t('Manage models')}
-			</DropdownMenu.Item>
-		</DropdownMenu.Group>
-	{/if}
+			{t('Manage models')}
+		</DropdownMenu.Item>
+	</DropdownMenu.Group>
 {/snippet}
 
 {#snippet pickerContent(listClass: string)}
 	<div class={['models-list', listClass]}>
-		{#if !ms.isCurrentModelInCache && currentModel}
+		{#if !ms.isCurrentModelInCache && currentModel && !modelsStore.status.isDownloadInProgress(currentModel)}
 			<!-- Show unavailable model as first option (disabled) -->
 			<button
 				aria-disabled="true"
@@ -303,7 +291,7 @@ manager's other entry points -->
 			</button>
 		{/if}
 
-		{#if ms.isEmpty}
+		{#if empty}
 			<p class="px-4 py-3 text-body-sm text-muted-foreground">{ms.emptyMessage}</p>
 		{/if}
 
@@ -315,7 +303,6 @@ manager's other entry points -->
 			loaded={ms.loadedItems}
 			onSelect={ms.handleSelect}
 			renderOption={modelOption}
-			sectionHeaderClass="[&:not(:first-child)]:mt-1 md:[&:not(:first-child)]:mt-1.5 mb-1 px-2 py-2 text-body-sm font-semibold text-foreground/80 select-none"
 			{showOrgName}
 		/>
 	</div>

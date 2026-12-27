@@ -1311,4 +1311,8 @@ export const ZH_CN: Record<string, string> = {
 	'Signed in to Hugging Face': '已登录 Hugging Face',
 	'Today': '今天',
 	'Yesterday': '昨天',
+	'Trained Context': '训练上下文',
+	'All results': '全部结果',
+	'Searching': '搜索中',
+	'Show more': '显示更多',
 };

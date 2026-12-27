@@ -37,13 +37,12 @@
 		entry.isPaused ? t('Resume downloading') : t('Pause downloading')
 	);
 
-	// the base model org resolves lazily via HF when unknown
-	let orgName = $derived(ModelsService.parseModelId(entry.repoWithTag).orgName);
+	// Progress replaces the entry, but only a new model needs another avatar lookup.
+	let repoWithTag = $derived(entry.repoWithTag);
+	let orgName = $derived(ModelsService.parseModelId(repoWithTag).orgName);
 	let fetchedBaseModelOrg = $state<string | null>(null);
 
 	$effect(() => {
-		const repoWithTag = entry.repoWithTag;
-
 		fetchedBaseModelOrg = null;
 
 		// avatars hidden with the Hub metadata setting off: no lookups at all
@@ -76,7 +75,7 @@
 		<button
 			aria-label={t('Manage model')}
 			class="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-left"
-			onclick={() => uiStore.openModelDetails(entry.repoWithTag)}
+			onclick={() => uiStore.openModelDetails(repoWithTag)}
 			type="button"
 		>
 			{#if orgName}
@@ -93,7 +92,7 @@
 				class="flex-1"
 				draftSidecars={pendingDrafts}
 				hideOrgName={!showOrgName}
-				modelId={entry.repoWithTag}
+				modelId={repoWithTag}
 				showRawTooltip
 			/>
 
@@ -111,7 +110,7 @@
 		<button
 			aria-label={actionText}
 			class="relative inline-flex size-5 shrink-0 cursor-pointer items-center justify-center"
-			onclick={() => void modelsStore.status.toggleDownload(entry.repoWithTag)}
+			onclick={() => void modelsStore.status.toggleDownload(repoWithTag)}
 			type="button"
 		>
 			{#if entry.isPaused}
@@ -134,7 +133,7 @@
 			class="pointer-events-none size-icon-lg shrink-0 opacity-0 transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 hover:text-foreground [@media(pointer:coarse)]:pointer-events-auto [@media(pointer:coarse)]:opacity-100"
 			icon={Info}
 			iconSize="size-icon-md"
-			onclick={() => uiStore.openModelDetails(entry.repoWithTag)}
+			onclick={() => uiStore.openModelDetails(repoWithTag)}
 			tooltip={t('Manage model')}
 			tooltipAsTitle
 		/>
@@ -144,7 +143,7 @@
 			class="pointer-events-none size-icon-lg shrink-0 opacity-0 transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 hover:text-destructive [@media(pointer:coarse)]:pointer-events-auto [@media(pointer:coarse)]:opacity-100"
 			icon={X}
 			iconSize="size-icon-md"
-			onclick={() => onRequestCancel?.(entry.repoWithTag)}
+			onclick={() => onRequestCancel?.(repoWithTag)}
 		/>
 	</div>
 

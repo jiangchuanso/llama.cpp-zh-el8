@@ -21,7 +21,7 @@ export interface UseReasoningMenuReturn {
 /**
  * Shared reactive state and helpers for the reasoning effort menu.
  *
- * Shared by the dropdown footer and the mobile sheet.
+ * Shared by the reasoning trigger and its menu.
  */
 export function useReasoningMenu(): UseReasoningMenuReturn {
 	const conversationModel = $derived(
@@ -76,15 +76,8 @@ export function useReasoningMenu(): UseReasoningMenuReturn {
 			conversationsStore.preferences.getReasoningEffort()
 		);
 	});
-	const thinkingEnabled = $derived(
-		currentEffort !== ReasoningEffort.OFF && currentEffort !== ReasoningEffort.DEFAULT
-	);
-	// Thinking is effectively on (lightbulb lit) either when an explicit effort
-	// is selected, or when the effort is left at "Default" and the model
-	// supports thinking.
-	const isReasoningActive = $derived(
-		thinkingEnabled || (currentEffort === ReasoningEffort.DEFAULT && modelSupportsThinking)
-	);
+	const thinkingEnabled = $derived(currentEffort !== ReasoningEffort.OFF);
+	const isReasoningActive = $derived(thinkingEnabled);
 
 	return {
 		get currentEffort() {
@@ -112,8 +105,6 @@ export function useReasoningMenu(): UseReasoningMenuReturn {
 			return thinkingEnabled;
 		},
 		tokenLabel(level: ReasoningEffortLevel): string | null {
-			if (level.value === ReasoningEffort.DEFAULT) return t('Model default');
-
 			if (hasTemplateLevels) return null;
 
 			const tokens = REASONING_EFFORT_TOKENS[level.value];

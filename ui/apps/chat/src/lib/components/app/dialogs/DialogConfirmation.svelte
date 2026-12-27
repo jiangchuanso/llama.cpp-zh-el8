@@ -31,7 +31,8 @@
 	}: Props = $props();
 
 	function handleKeydown(event: KeyboardEvent) {
-		if (event.key === KeyboardKey.ENTER) {
+		// Enter on a focused button presses that button, Cancel included
+		if (event.key === KeyboardKey.ENTER && !(event.target instanceof HTMLButtonElement)) {
 			event.preventDefault();
 
 			onConfirm();
