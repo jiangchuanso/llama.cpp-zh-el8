@@ -340,6 +340,7 @@
 			onUploadedFilesChange?.(uploadedFiles);
 		},
 		getCaretOffset: () => inputRef?.getCaretOffset() ?? value.length,
+		getSelection: () => inputRef?.beginDictation(),
 		getValue: () => value,
 		onMicError: (message) => (micError = message),
 		recorder,
@@ -347,7 +348,9 @@
 		setCaretOffset: (offset) => {
 			if (!deviceStore.isMobile) inputRef?.setCaretOffset(offset);
 		},
-		setValue: (next) => {
+		setValue: (next, isDictation) => {
+			if (isDictation) inputRef?.writeDictation(next);
+
 			value = next;
 			onValueChange?.(next);
 		}
