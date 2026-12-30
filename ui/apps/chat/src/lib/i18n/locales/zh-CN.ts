@@ -1309,8 +1309,6 @@ export const ZH_CN: Record<string, string> = {
 	'You can close this window.': '你可以关闭此窗口。',
 	'The sign-in failed.': '登录失败。',
 	'Signed in to Hugging Face': '已登录 Hugging Face',
-	'Today': '今天',
-	'Yesterday': '昨天',
 	'Trained Context': '训练上下文',
 	'All results': '全部结果',
 	'Searching': '搜索中',
